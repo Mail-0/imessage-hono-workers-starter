@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "imessage-hono-workers-starter",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // @onkeiki/channels verifies signatures with node:crypto.
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true }
+}
