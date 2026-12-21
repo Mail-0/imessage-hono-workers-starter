@@ -3,8 +3,6 @@ import type { Context } from 'hono'
 import type { Env } from './env'
 import { runTurn } from './turn'
 
-// Keiki POSTs one signed request per turn. Verify the raw body, acknowledge with 202,
-// and let waitUntil keep the Worker alive while the model answers.
 export async function keikiTurn(c: Context<{ Bindings: Env }>) {
   const signingSecret = c.env.KEIKI_SIGNING_SECRET
   if (!signingSecret) return c.json({ error: 'signing_secret_missing' }, 500)
@@ -18,8 +16,6 @@ export async function keikiTurn(c: Context<{ Bindings: Env }>) {
     throw error
   }
 
-  // Arrivals, cancellations and reactions are acknowledged and left to Keiki:
-  // an unconsumed arrival is answered by the next turn.
   if (request.kind === 'turn') c.executionCtx.waitUntil(runTurn(request.turn, request.turnToken, c.env))
   return c.json({ accepted: true }, 202)
 }

@@ -1,8 +1,6 @@
 import { tool } from 'ai'
 import { z } from 'zod'
 
-// Example tool. Replace the body with a call to your own API.
-// Tool names describe what they do, never the channel they run on.
 export const productTools = {
   check_availability: tool({
     description: 'List open appointment times on a given day.',

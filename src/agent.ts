@@ -1,7 +1,6 @@
 import { createOpenAI } from '@ai-sdk/openai'
 import type { Env } from './env'
 
-// Any AI SDK provider works here. Workers have no process.env, so the key comes from the binding.
 export const model = (env: Env) =>
   createOpenAI({ apiKey: env.OPENAI_API_KEY })(env.OPENAI_MODEL || 'gpt-4.1-mini')
 

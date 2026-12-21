@@ -4,8 +4,6 @@ import { instructions, model } from './agent'
 import type { Env } from './env'
 import { productTools } from './tools'
 
-// Runs one Keiki turn after the request has been acknowledged:
-// your model answers, Keiki delivers the reply, then the turn is settled.
 export async function runTurn(turn: KeikiTurn, turnToken: string, env: Env): Promise<void> {
   const client = createTurnClient({ turnUrl: turn.keiki.turnUrl, turnToken })
   try {
